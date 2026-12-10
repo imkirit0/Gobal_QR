@@ -27,3 +27,6 @@ dist-ssr
 
 # Tool caches
 .impeccable/hook.cache.json
+
+.vercel
+.env*
