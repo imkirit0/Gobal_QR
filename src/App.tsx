@@ -9,6 +9,7 @@ const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage').then((module)
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then((module) => ({ default: module.DashboardPage })))
 const FormsPage = lazy(() => import('./pages/FormsPage').then((module) => ({ default: module.FormsPage })))
 const PublicRegistrationPage = lazy(() => import('./pages/PublicRegistrationPage').then((module) => ({ default: module.PublicRegistrationPage })))
+const PublicFormsPage = lazy(() => import('./pages/PublicFormsPage').then((module) => ({ default: module.PublicFormsPage })))
 const StudentsPage = lazy(() => import('./pages/StudentsPage').then((module) => ({ default: module.StudentsPage })))
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
         <Suspense fallback={<LoadingState label="Loading G-TEC portal…" />}>
           <Routes>
             <Route path="/login" element={<AdminLoginPage />} />
+            <Route path="/forms" element={<PublicFormsPage />} />
             <Route path="/register/:slug" element={<PublicRegistrationPage />} />
             <Route
               path="/admin"

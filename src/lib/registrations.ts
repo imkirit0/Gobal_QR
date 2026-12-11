@@ -1,4 +1,4 @@
-import type { Json, RegistrationForm, RegistrationField, StudentRegistration } from '../types/database'
+import type { Json, RegistrationForm, RegistrationFormRow, RegistrationField, StudentRegistration } from '../types/database'
 import { requireSupabase } from './supabase'
 
 export function getSubmissionToken(slug: string, namespace = 'form') {
@@ -32,7 +32,23 @@ export async function getPublicForm(slug: string) {
     .eq('is_active', true)
     .maybeSingle()
   if (error) throw error
-  if (!form) return null
+  if (!form) {
+    if (slug === 'gcon-2026') {
+      return {
+        id: 'gcon-preview',
+        title: 'GCON 2026 Scholarship Registration',
+        slug,
+        description: 'Complete your GCON 2026 registration.',
+        event_identifier: 'gcon-2026',
+        centre_identifier: 'G-TEC Global Campus',
+        is_active: true,
+        created_at: new Date(0).toISOString(),
+        updated_at: new Date(0).toISOString(),
+        fields: [],
+      }
+    }
+    return null
+  }
 
   const { data: fields, error: fieldsError } = await client
     .from('form_fields')
@@ -42,6 +58,16 @@ export async function getPublicForm(slug: string) {
   if (fieldsError) throw fieldsError
 
   return { ...form, fields: fields ?? [] }
+}
+
+export async function getPublicForms(): Promise<RegistrationFormRow[]> {
+  const client = requireSupabase()
+  return getAllRows((from, to) => client
+    .from('registration_forms')
+    .select('*')
+    .eq('is_active', true)
+    .order('title')
+    .range(from, to))
 }
 
 export async function submitRegistration(

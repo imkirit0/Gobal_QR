@@ -4,8 +4,9 @@ Responsive QR-based student registration and administrator portal built with Rea
 
 ## What is included
 
-- A G-CON 2026 boarding-pass flow at `/register/student-registration`, with study-goal selectors, WhatsApp capture, scratch-card reward, VIP token, WhatsApp sharing, and downloadable pass.
+- A GCON 2026 boarding-pass flow at `/register/student-registration`, with study-goal selectors, WhatsApp capture, scratch-card reward, VIP token, WhatsApp sharing, and downloadable pass.
 - Other active forms can use the general four-step public registration page at `/register/:slug`.
+- A public `/forms` directory listing active forms, linked from the GCON boarding-pass page.
 - Supabase Auth administrator sign-in and protected admin routes.
 - Live dashboard metrics and district/course charts, student search/filter/edit/delete, and filtered Excel export.
 - Registration form builder, active/inactive controls, public links, and downloadable QR PNGs.
@@ -28,7 +29,7 @@ Responsive QR-based student registration and administrator portal built with Rea
    VITE_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
    ```
 
-5. Apply the migrations in order in the Supabase SQL Editor (or with the Supabase CLI): `202611230001_initial_schema.sql`, `202611230002_gcon_boarding_pass.sql`, `202611250001_gcon_coupon_rewards.sql`, `202611250002_gcon_unique_phone.sql`, and `202611270001_prevent_duplicate_form_contacts.sql`. The G-CON coupon migration assigns one scratch-card coupon per registration, the unique-phone migration prevents a WhatsApp number from registering more than once for G-CON 2026, and the final migration prevents duplicate contacts on the other forms.
+5. Apply the migrations in order in the Supabase SQL Editor (or with the Supabase CLI): `202611230001_initial_schema.sql`, `202611230002_gcon_boarding_pass.sql`, `202611250001_gcon_coupon_rewards.sql`, `202611250002_gcon_unique_phone.sql`, and `202611270001_prevent_duplicate_form_contacts.sql`. The GCON coupon migration assigns one scratch-card coupon per registration, the unique-phone migration prevents a WhatsApp number from registering more than once for GCON 2026, and the final migration prevents duplicate contacts on the other forms.
 6. Create an administrator in **Authentication → Users**. Copy that user’s UUID, then add an administrator profile in the SQL Editor:
 
    ```sql
@@ -44,7 +45,7 @@ Responsive QR-based student registration and administrator portal built with Rea
    npm run dev
    ```
 
-The G-CON public form is `/register/student-registration`. Its QR links use the current site origin, so create or download production QR assets after deploying to the production origin.
+The GCON public form is `/register/student-registration`. Its QR links use the current site origin, so create or download production QR assets after deploying to the production origin.
 
 ## Validation and deployment
 
@@ -66,4 +67,4 @@ src/
 supabase/migrations/    PostgreSQL schema, RPC functions, RLS, starter form
 ```
 
-General public submissions go through `submit_public_registration`; G-CON submissions use `submit_gcon_registration`, which validates the choices and mobile number and assigns the pass ID and booth perk in the database. Anonymous clients have no direct read or write access to student records. Form creation and field updates use the admin-only, transactional `save_registration_form` function.
+General public submissions go through `submit_public_registration`; GCON submissions use `submit_gcon_registration`, which validates the choices and mobile number and assigns the pass ID and reward in the database. Anonymous clients have no direct read or write access to student records. Form creation and field updates use the admin-only, transactional `save_registration_form` function.

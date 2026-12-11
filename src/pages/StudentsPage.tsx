@@ -156,7 +156,7 @@ export function StudentsPage() {
 
         const sheet = workbook.addWorksheet(getWorksheetName(form.title, usedSheetNames))
         sheet.columns = fields.map((field) => {
-          const header = isGconForm && field.key === 'selected_prize' ? 'Coupon / booth perk' : field.label || field.key
+          const header = isGconForm && field.key === 'selected_prize' ? 'Coupon / reward' : field.label || field.key
           return { header, key: field.key, width: Math.min(Math.max(header.length + 2, 14), 32) }
         })
         records.forEach((record) => {
