@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@hookform/resolvers": "^7.0.8",
     "@supabase/supabase-js": "^2.119.2",
     "exceljs": "^4.4.0",
